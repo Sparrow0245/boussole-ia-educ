@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boussole-IA Éduc — Diagnostic & Contact</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">Boussole-IA Éduc</a>
+      <nav class="main-nav" aria-label="Navigation principale">
+        <a href="./index.html">Accueil</a>
+        <a href="./accompagnement.html">Accompagnement</a>
+        <a href="./ethique-et-cadre.html">Éthique et cadre</a>
+        <a class="active" href="./diagnostic-contact.html">Diagnostic & Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Outils interactifs et contact</h1>
+
+    <section class="tool-box">
+      <h2>Outil 1 : Auto-diagnostic d'usage en classe (SAMR / PPAI / DRANE)</h2>
+      <form id="diagnostic-form">
+        <fieldset class="question">
+          <legend>1. Quel est le rôle de l'élève face à la réponse générée par l'IA ?</legend>
+          <label><input type="radio" name="q1" value="1" required /> Il copie ou reformule directement la réponse produite.</label>
+          <label><input type="radio" name="q1" value="2" /> Il utilise l'IA comme appui pour structurer ses idées ou tester sa démarche.</label>
+          <label><input type="radio" name="q1" value="3" /> Il produit d'abord, questionne les limites de la réponse et justifie ses choix.</label>
+        </fieldset>
+
+        <fieldset class="question">
+          <legend>2. Quelle place occupe la vérification des informations ?</legend>
+          <label><input type="radio" name="q2" value="1" required /> La formulation fluide suffit à valider le propos.</label>
+          <label><input type="radio" name="q2" value="2" /> Une vérification ponctuelle est demandée par l'enseignant.</label>
+          <label><input type="radio" name="q2" value="3" /> La confrontation aux sources, au cours et aux faits est systématique.</label>
+        </fieldset>
+
+        <fieldset class="question">
+          <legend>3. Quelle est la place de l'enseignant dans la séquence ?</legend>
+          <label><input type="radio" name="q3" value="1" required /> L'outil guide l'activité sans cadre explicite sur ses limites.</label>
+          <label><input type="radio" name="q3" value="2" /> L'enseignant fixe les consignes d'usage et reprend la synthèse.</label>
+          <label><input type="radio" name="q3" value="3" /> L'enseignant pilote l'objectif pédagogique, encadre l'usage et évalue la compétence réelle.</label>
+        </fieldset>
+
+        <button class="btn btn-dark" type="submit">Calculer mon profil d'usage</button>
+      </form>
+      <div id="diagnostic-result" class="result-box" hidden></div>
+    </section>
+
+    <section class="tool-box">
+      <h2>Outil 2 : Sélecteur de garde-fous par situation (collège / lycée)</h2>
+      <div class="field">
+        <label for="scenario-select">Choisir une situation pédagogique</label>
+        <select id="scenario-select">
+          <option value="revision">Révision et entraînement</option>
+          <option value="redaction">Aide à la rédaction / argumentation</option>
+          <option value="recherche">Recherche documentaire</option>
+          <option value="conception">Conception d'un outil d'exercice</option>
+        </select>
+      </div>
+      <div id="scenario-result" class="result-box"></div>
+    </section>
+
+    <section class="tool-box">
+      <h2>Formulaire de prise de contact</h2>
+      <form id="contact-form">
+        <div class="field">
+          <label for="etablissement-role">Établissement / rôle</label>
+          <input id="etablissement-role" name="etablissementRole" type="text" required placeholder="Ex. : Collège / Lycée — Principal, Proviseur, Enseignant" />
+        </div>
+        <div class="field">
+          <label for="besoin">Besoin principal</label>
+          <input id="besoin" name="besoin" type="text" required placeholder="Ex. : Cadrage d'usages en classe, conception d'un outil, atelier équipe" />
+        </div>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="4" required placeholder="Décrivez brièvement le contexte et vos objectifs..."></textarea>
+        </div>
+        <button class="btn btn-dark" type="submit">Envoyer la demande</button>
+      </form>
+      <div id="contact-result" class="result-box" hidden></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      Boussole-IA Éduc — Outils d'aide à la décision et contact.
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
